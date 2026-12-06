@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Źródła i licencje – Śladami mazowieckich legend</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pomin" href="#tresc">Przejdź do treści</a>
+
+  <header class="naglowek-strony">
+    <div class="wnetrze">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="38" height="38"><span>Śladami mazowieckich legend<small>projekt konkursowy 2026/2027</small></span></a>
+      <nav aria-label="Menu główne">
+        <ul class="menu">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="gra.html">Zagraj</a></li>
+          <li><a href="o-projekcie.html">O projekcie</a></li>
+          <li><a href="zrodla.html">Źródła</a></li>
+          <li><a href="plakat.html">Plakat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tresc" class="kontener dokument">
+    <header class="sekcja" style="padding-bottom:0">
+      <h1>Źródła i licencje</h1>
+      <p>Szanujemy prawo autorskie. Poniżej wymieniamy wszystkie materiały użyte w projekcie: ich autorów, licencje i miejsca pochodzenia.</p>
+    </header>
+
+    <section>
+      <h2>Bibliografia</h2>
+      <ul id="bibliografia"></ul>
+    </section>
+
+    <section>
+      <h2>Ilustracje i zdjęcia w grze</h2>
+      <p>Lista tworzy się automatycznie z pliku <code>js/dane.js</code>.</p>
+      <div class="przewijana">
+        <table class="tabela" id="tabela-grafik">
+          <thead><tr><th scope="col">Podgląd</th><th scope="col">Gdzie</th><th scope="col">Autor</th><th scope="col">Licencja</th><th scope="col">Źródło</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mapy, grafiki i dźwięki</h2>
+      <ul>
+        <li><strong>Mapa Mazowsza i plan Warszawy:</strong> stylizowane rysunki własne zespołu. Kontur województwa i bieg rzek są uproszczone, a położenie miejsc wyznaczyliśmy według współrzędnych geograficznych.</li>
+        <li><strong>Odznaki, logo, ilustracje-zaślepki:</strong> grafiki własne zespołu (SVG).</li>
+        <li><strong>Efekty dźwiękowe:</strong> generowane na żywo w przeglądarce (Web Audio API), bez nagrań innych autorów.</li>
+        <li><strong>Nagrania legend:</strong> głosy członków zespołu <span class="do-uzupelnienia">[DO UZUPEŁNIENIA, gdy będą nagrania]</span>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Fonty i oprogramowanie</h2>
+      <ul>
+        <li><strong>Alegreya i Alegreya SC</strong> – autor: Juan Pablo del Peral (Huerta Tipográfica), licencja <a href="fonts/OFL-Alegreya.txt">SIL Open Font License 1.1</a>. Fonty są zapisane na naszym serwerze, więc strona nie łączy się z Google Fonts.</li>
+        <li><strong>jQuery 3.7.1</strong> – © OpenJS Foundation, licencja MIT (<a href="https://jquery.org/license/" target="_blank" rel="noopener">jquery.org/license</a>).</li>
+        <li><strong>QRCode.js</strong> – autor: Shim Sangmin (davidshimjs), licencja MIT – generowanie kodu QR na plakacie.</li>
+        <li><strong>Kod gry i strony</strong> – zespół projektowy (HTML, CSS, JavaScript/jQuery).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Prywatność</h2>
+      <p>Gra nie zbiera danych osobowych. Pseudonim gracza, postęp i Księga Rekordów są zapisywane tylko w pamięci przeglądarki na danym urządzeniu (localStorage) i nigdzie nie są wysyłane.</p>
+    </section>
+  </main>
+
+  <footer class="stopka">
+    <div class="wnetrze">
+      <div><h2>Śladami mazowieckich legend</h2><p>Projekt uczniowski – Konkurs wiedzy o Mazowszu 2026/2027.</p></div>
+      <div><h2>Strony</h2><p><a href="gra.html">Gra</a> · <a href="index.html">Start</a> · <a href="o-projekcie.html">O projekcie</a></p></div>
+      <div><h2>Autorzy</h2><p>© <span class="rok"></span> Zespół projektowy, <span data-ustawienie="szkola"></span>.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="js/dane.js"></script>
+  <script src="js/wspolne.js"></script>
+</body>
+</html>

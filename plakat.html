@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plakat – Śladami mazowieckich legend</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="naglowek-strony">
+    <div class="wnetrze">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="38" height="38"><span>Śladami mazowieckich legend<small>projekt konkursowy 2026/2027</small></span></a>
+      <nav aria-label="Menu główne">
+        <ul class="menu">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="gra.html">Zagraj</a></li>
+          <li><a href="o-projekcie.html">O projekcie</a></li>
+          <li><a href="zrodla.html">Źródła</a></li>
+          <li><a href="plakat.html">Plakat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="panel-druku">
+    <p>Plakat w formacie A4 do wydrukowania i powieszenia w szkole. Kod QR tworzy się z adresu wpisanego w <code>js/dane.js</code>.</p>
+    <button type="button" class="btn btn-zloty" onclick="window.print()">🖨️ Drukuj plakat</button>
+  </div>
+
+  <main class="plakat">
+    <img src="img/logo.svg" alt="" width="90" height="90">
+    <h1>Śladami mazowieckich legend</h1>
+    <p class="lead">Czy odważysz się zejść do lochów Czerska, spotkać Żółtą Damę i spojrzeć w oczy Bazyliszkowi?</p>
+    <img class="ilu" src="img/ilustracje/liw.svg" alt="Nocny widok zamku w Liwie ze zjawą Żółtej Damy">
+    <ul class="miejsca">
+      <li>Czersk</li><li>Liw</li><li>Krzywe Koło</li><li>Zamek Ostrogskich</li>
+    </ul>
+    <div class="qr-ramka"><div id="qr" role="img" aria-label="Kod QR prowadzący do gry"></div></div>
+    <p class="cta">Zeskanuj i zagraj!</p>
+    <p class="adres" id="adres-strony"></p>
+    <p>Gra edukacyjna przygotowana przez uczniów · <span data-ustawienie="szkola"></span><br>Konkurs wiedzy o Mazowszu 2026/2027</p>
+  </main>
+
+  <script src="js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="js/vendor/qrcode.min.js"></script>
+  <script src="js/dane.js"></script>
+  <script src="js/wspolne.js"></script>
+</body>
+</html>

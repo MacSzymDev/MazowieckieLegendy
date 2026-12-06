@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Śladami mazowieckich legend – gra</title>
+  <meta name="description" content="Interaktywna gra edukacyjna: odwiedź Czersk, Liw i Warszawę, poznaj legendy i prawdę historyczną, zbierz litery hasła i otwórz Skarb Mazowsza.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="strona-gra">
+  <a class="pomin" href="#mapa">Przejdź do mapy</a>
+
+  <header class="pasek-gry">
+    <div class="wnetrze">
+      <a class="logo" href="index.html" title="Strona główna projektu">
+        <img src="img/logo.svg" alt="" width="38" height="38">
+        <span>Śladami legend<small>gracz: <span id="nazwa-gracza" class="gracz">—</span></small></span>
+      </a>
+
+      <div class="haslo" id="haslo" role="group" aria-label="Litery hasła finałowego"></div>
+
+      <div class="statystyki">
+        <span class="punkty" aria-live="polite"><b id="punkty">0</b> pkt</span>
+        <button type="button" class="btn" id="btn-odznaki" title="Twoje odznaki">🏅 <span id="licznik-odznak">0/6</span></button>
+      </div>
+
+      <div class="narzedzia">
+        <button type="button" class="btn btn-ikona" id="btn-ranking" title="Księga Rekordów" aria-label="Księga Rekordów">📖</button>
+        <button type="button" class="btn btn-ikona" id="btn-dzwiek" title="Włącz dźwięk" aria-label="Dźwięk" aria-pressed="false"><span class="ikona">🔈</span></button>
+        <button type="button" class="btn btn-ikona" id="btn-reset" title="Zacznij od nowa" aria-label="Zacznij od nowa">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="gra-glowna">
+    <div class="postep">
+      <span>Odkryto <b id="postep-liczba">0/4</b></span>
+      <div class="pasek" id="postep-pasek" aria-hidden="true"><span></span></div>
+    </div>
+
+    <div class="mapa" id="mapa">
+      <div class="warstwa warstwa-mazowsze">
+        <img class="tlo-mapy" src="" alt="">
+        <svg class="szlak" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="pinezki"></div>
+      </div>
+      <div class="warstwa warstwa-warszawa" aria-hidden="true">
+        <img class="tlo-mapy" src="" alt="">
+        <svg class="szlak" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="pinezki"></div>
+        <button type="button" class="btn powrot">← Mapa Mazowsza</button>
+      </div>
+    </div>
+
+    <p class="wskazowka" id="wskazowka" aria-live="polite"></p>
+    <button type="button" class="btn btn-glowny btn-duzy" id="btn-skarb" hidden>🗝️ Odblokuj Skarb Mazowsza</button>
+  </main>
+
+  <!-- ============ OKNO STARTOWE ============ -->
+  <div class="okno" id="okno-start" role="dialog" aria-modal="true" aria-labelledby="start-tytul" aria-hidden="true">
+    <div class="okno-panel">
+      <div class="okno-naglowek">
+        <h2 id="start-tytul">Zaginiona mapa kronikarza</h2>
+        <p>Wyrusz szlakiem mazowieckich legend</p>
+      </div>
+      <form class="okno-tresc" id="form-start" novalidate>
+        <div class="prolog" id="prolog"></div>
+        <div class="pole">
+          <label for="imie-gracza">Jak się nazywasz, wędrowcze?</label>
+          <input id="imie-gracza" name="imie" maxlength="24" autocomplete="off" placeholder="np. Drużyna Bazyliszków" autofocus>
+          <small>Wpisz pseudonim albo nazwę drużyny – nie podawaj nazwiska.</small>
+        </div>
+        <p class="blad" id="start-blad" aria-live="assertive"></p>
+        <button type="submit" class="btn btn-glowny btn-duzy">Ruszam w drogę ➜</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ KARTA PRZYSTANKU ============ -->
+  <div class="okno" id="okno-karta" role="dialog" aria-modal="true" aria-labelledby="karta-tytul" aria-hidden="true">
+    <div class="okno-panel">
+      <button type="button" class="btn btn-ikona zamknij" data-zamknij aria-label="Zamknij i wróć na mapę">✕</button>
+      <div class="okno-naglowek">
+        <h2 id="karta-tytul"></h2>
+        <p id="karta-podtytul"></p>
+      </div>
+      <ol class="kroki" id="karta-kroki" aria-label="Etapy przystanku"></ol>
+      <div class="okno-tresc" id="karta-tresc"></div>
+      <div class="okno-stopka">
+        <button type="button" class="btn" id="karta-wstecz">← Wstecz</button>
+        <button type="button" class="btn btn-glowny prawa" id="karta-dalej">Dalej →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FINAŁ ============ -->
+  <div class="okno" id="okno-final" role="dialog" aria-modal="true" aria-labelledby="final-tytul" aria-hidden="true">
+    <div class="okno-panel waski">
+      <button type="button" class="btn btn-ikona zamknij" data-zamknij aria-label="Zamknij">✕</button>
+      <div class="okno-naglowek"><h2 id="final-tytul">Skarb Mazowsza</h2></div>
+      <div class="okno-tresc final">
+        <div class="skrzynia" id="skrzynia" aria-hidden="true">
+          <svg viewBox="0 0 160 120">
+            <g class="blask"><ellipse cx="80" cy="58" rx="64" ry="30" fill="#ffd36b" opacity=".55"/><path d="M80,10 L86,40 L80,36 L74,40 Z M40,24 L60,46 L54,46 Z M120,24 L100,46 L106,46 Z" fill="#fff3b0"/></g>
+            <rect x="20" y="62" width="120" height="50" rx="6" fill="#8a5a2b" stroke="#3b2a1a" stroke-width="3"/>
+            <rect x="20" y="62" width="120" height="10" fill="#c9a227" stroke="#3b2a1a" stroke-width="2"/>
+            <rect x="34" y="62" width="10" height="50" fill="#c9a227" stroke="#3b2a1a" stroke-width="2"/>
+            <rect x="116" y="62" width="10" height="50" fill="#c9a227" stroke="#3b2a1a" stroke-width="2"/>
+            <rect x="71" y="74" width="18" height="20" rx="3" fill="#f0c75e" stroke="#3b2a1a" stroke-width="2"/>
+            <circle cx="80" cy="82" r="3" fill="#3b2a1a"/>
+            <g class="wieko">
+              <path d="M20,62 Q20,30 80,30 Q140,30 140,62 Z" fill="#9b6a35" stroke="#3b2a1a" stroke-width="3"/>
+              <path d="M34,62 Q34,36 39,34 L44,33 Q44,40 44,62 Z M116,62 Q116,36 121,34 L126,36 Q126,44 126,62 Z" fill="#c9a227" stroke="#3b2a1a" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+        <p id="final-pytanie"></p>
+        <div class="kafelki" id="final-kafelki" aria-label="Zebrane litery"></div>
+        <form class="form-haslo" id="form-haslo" novalidate>
+          <label for="haslo-pole" class="sr-only">Hasło</label>
+          <input id="haslo-pole" maxlength="12" autocomplete="off" autofocus>
+          <button type="submit" class="btn btn-glowny">Otwórz skarbiec</button>
+        </form>
+        <p id="final-komunikat" class="komunikat" aria-live="assertive"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DYPLOM ============ -->
+  <div class="okno" id="okno-dyplom" role="dialog" aria-modal="true" aria-labelledby="dyplom-tytul" aria-hidden="true">
+    <div class="okno-panel">
+      <button type="button" class="btn btn-ikona zamknij" data-zamknij aria-label="Zamknij">✕</button>
+      <div class="okno-tresc">
+        <div class="dyplom">
+          <div class="pieczec" aria-hidden="true">KRONIKA<br>MAZOWSZA</div>
+          <img src="img/logo.svg" alt="" width="70" height="70">
+          <p class="naglowek-dyplomu" id="dyplom-tytul">Dyplom Strażnika Legend</p>
+          <p>Niniejszym zaświadcza się, że</p>
+          <p class="imie" id="dyplom-imie"></p>
+          <p>przeszedł(-ła) szlakiem mazowieckich legend: <strong>Czersk – Liw – Warszawa</strong>,<br>odróżnił(-a) prawdę od zmyśleń i odnalazł(-a) Skarb Mazowsza.</p>
+          <div class="wyniki">
+            <div><b id="dyplom-punkty"></b>punkty</div>
+            <div><b id="dyplom-czas"></b>czas wędrówki</div>
+          </div>
+          <div class="odznaki-dyplomu" id="dyplom-odznaki"></div>
+          <p><em id="dyplom-tekst"></em></p>
+          <div class="podpis">
+            <span id="dyplom-data"></span>
+            <span>Kronikarz Mazowsza<br><small id="dyplom-szkola"></small></span>
+          </div>
+        </div>
+      </div>
+      <div class="okno-stopka wysrodkowana">
+        <button type="button" class="btn btn-zloty" id="dyplom-drukuj">🖨️ Drukuj / zapisz PDF</button>
+        <a class="btn btn-glowny" id="dyplom-ankieta" href="#" target="_blank" rel="noopener" hidden>📝 Oceń grę (ankieta)</a>
+        <button type="button" class="btn" id="dyplom-ranking">📖 Księga Rekordów</button>
+        <button type="button" class="btn" id="dyplom-od-nowa">↺ Zagraj ponownie</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ODZNAKI ============ -->
+  <div class="okno" id="okno-odznaki" role="dialog" aria-modal="true" aria-labelledby="odznaki-tytul" aria-hidden="true">
+    <div class="okno-panel">
+      <button type="button" class="btn btn-ikona zamknij" data-zamknij aria-label="Zamknij">✕</button>
+      <div class="okno-naglowek"><h2 id="odznaki-tytul">Twoje odznaki</h2><p>4 odznaki za przystanki i 2 sekretne – wypatruj tajemniczych stworzeń na mapie!</p></div>
+      <div class="okno-tresc"><ul class="lista-odznak" id="lista-odznak"></ul></div>
+    </div>
+  </div>
+
+  <!-- ============ RANKING ============ -->
+  <div class="okno" id="okno-ranking" role="dialog" aria-modal="true" aria-labelledby="ranking-tytul" aria-hidden="true">
+    <div class="okno-panel">
+      <button type="button" class="btn btn-ikona zamknij" data-zamknij aria-label="Zamknij">✕</button>
+      <div class="okno-naglowek"><h2 id="ranking-tytul">Księga Rekordów</h2><p>10 najlepszych wędrowców na tym urządzeniu</p></div>
+      <div class="okno-tresc przewijana">
+        <table class="tabela-rankingu" id="tabela-rankingu">
+          <thead><tr><th scope="col">#</th><th scope="col">Gracz</th><th scope="col">Punkty</th><th scope="col">Czas</th><th scope="col">Odznaki</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="okno-stopka">
+        <button type="button" class="btn" id="btn-wyczysc-ranking">Wyczyść księgę</button>
+        <button type="button" class="btn btn-glowny prawa" data-zamknij>Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasty"></div>
+  <canvas id="konfetti" aria-hidden="true"></canvas>
+
+  <script src="js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="js/dane.js"></script>
+  <script src="js/stan.js"></script>
+  <script src="js/gra.js"></script>
+</body>
+</html>

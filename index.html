@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Śladami mazowieckich legend – interaktywna mapa tajemnic Mazowsza</title>
+  <meta name="description" content="Projekt uczniowski w ramach Konkursu wiedzy o Mazowszu 2026/2027: interaktywna gra-mapa łącząca legendy Czerska, Liwu i Warszawy z prawdą historyczną.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pomin" href="#tresc">Przejdź do treści</a>
+
+  <header class="naglowek-strony">
+    <div class="wnetrze">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="38" height="38"><span>Śladami mazowieckich legend<small>projekt konkursowy 2026/2027</small></span></a>
+      <nav aria-label="Menu główne">
+        <ul class="menu">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="gra.html">Zagraj</a></li>
+          <li><a href="o-projekcie.html">O projekcie</a></li>
+          <li><a href="zrodla.html">Źródła</a></li>
+          <li><a href="plakat.html">Plakat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tresc">
+    <section class="hero">
+      <div class="gwiazdy" aria-hidden="true"></div>
+      <div class="ksiezyc" aria-hidden="true"></div>
+      <div class="tresc">
+        <span class="metka">Konkurs wiedzy o Mazowszu · IX edycja</span>
+        <h1>Śladami mazowieckich legend</h1>
+        <p class="podtytul">Gdzie kończy się legenda, a zaczyna historia? Wyrusz na szlak z Czerska przez Liw do Warszawy, poznaj mroczne opowieści, odróżnij fakty od zmyśleń i otwórz Skarb Mazowsza.</p>
+        <div class="akcje">
+          <a class="btn btn-glowny btn-duzy" href="gra.html">▶ Rozpocznij wędrówkę</a>
+          <a class="btn btn-duzy" href="o-projekcie.html">O projekcie</a>
+        </div>
+      </div>
+      <svg class="sylwetka" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#f3e6c4" d="M0,140 L0,96 L80,96 L80,70 L92,70 L92,62 L104,62 L104,70 L116,70 L116,96 L240,96 Q330,74 420,90 L520,90 L520,52 L532,52 L532,44 L544,44 L544,52 L556,52 L556,44 L568,44 L568,52 L580,52 L580,90 L640,90 L640,34 L652,34 L652,26 L664,26 L664,34 L676,34 L676,26 L688,26 L688,34 L700,34 L700,90 L760,90 L760,60 Q772,48 784,60 L784,90 L900,92 Q1000,70 1100,88 L1180,88 L1180,40 L1210,10 L1240,40 L1240,88 L1300,90 Q1380,80 1440,92 L1440,140 Z"/>
+      </svg>
+    </section>
+
+    <section class="sekcja">
+      <div class="kontener">
+        <p class="ozdobnik"><span aria-hidden="true">✦</span></p>
+        <h2 style="text-align:center">Cztery miejsca, cztery legendy, jedno hasło</h2>
+        <p style="text-align:center;max-width:720px;margin:0 auto 2rem">Na szlaku czekają zamki, piwnice i podziemia, a w każdym z nich jedna litera tajemnego hasła. Zbierz wszystkie, żeby otworzyć skarbiec.</p>
+        <div class="karty-miejsc" id="karty-miejsc"></div>
+      </div>
+    </section>
+
+    <section class="pasek-cytatu">
+      <p>„W każdej legendzie kryje się ziarno prawdy – trzeba tylko wiedzieć, gdzie go szukać.”</p>
+      <cite>Kronikarz Mazowsza</cite>
+    </section>
+
+    <section class="sekcja">
+      <div class="kontener">
+        <h2 style="text-align:center">Jak grać?</h2>
+        <ol class="jak-grac">
+          <li><span class="emo" aria-hidden="true">🗺️</span><strong>Wybierz miejsce</strong>Kliknij pulsującą pinezkę na mapie Mazowsza. Kolejne przystanki odblokowują się po drodze.</li>
+          <li><span class="emo" aria-hidden="true">🕯️</span><strong>Poznaj legendę</strong>Przeczytaj albo posłuchaj opowieści z dreszczykiem, nagranej przez nasz zespół.</li>
+          <li><span class="emo" aria-hidden="true">🔍</span><strong>Sprawdź fakty</strong>Dowiedz się, co działo się naprawdę, i zdecyduj: fakt czy legenda?</li>
+          <li><span class="emo" aria-hidden="true">🗝️</span><strong>Rozwiąż zagadkę</strong>Za dobrą odpowiedź zdobywasz literę hasła, punkty i odznakę.</li>
+          <li><span class="emo" aria-hidden="true">🏆</span><strong>Otwórz skarb</strong>Ułóż hasło, odbierz dyplom i wpisz się do Księgi Rekordów.</li>
+        </ol>
+        <p style="text-align:center;margin-top:2rem"><a class="btn btn-glowny btn-duzy" href="gra.html">Zagraj teraz</a></p>
+      </div>
+    </section>
+
+    <section class="sekcja" style="padding-top:0">
+      <div class="kontener dwie-kolumny">
+        <div>
+          <h2>Dlaczego powstał ten projekt?</h2>
+          <p>Wielu z nas uważa historię regionu za nudny zbiór dat, a Mazowsze kojarzy wyłącznie z Warszawą. Chcieliśmy pokazać, że tuż obok czekają zamki pełne tajemnic i legendy, które warto poznać – i sprawdzić, ile jest w nich prawdy.</p>
+          <p>Grę zaprojektował i przygotował zespół uczniów: teksty, nagrania, ilustracje i testy.</p>
+          <a class="btn" href="o-projekcie.html">Poznaj kulisy projektu →</a>
+        </div>
+        <div class="ramka">
+          <h3>W skrócie</h3>
+          <ul>
+            <li><strong>Temat:</strong> Historyczne miejsca i postaci Mazowsza z legendą w tle</li>
+            <li><strong>Miejsca:</strong> Czersk, Liw, Warszawa (Krzywe Koło, Zamek Ostrogskich)</li>
+            <li><strong>Przedmioty:</strong> historia, język polski, geografia, plastyka, informatyka</li>
+            <li><strong>Szkoła:</strong> <span data-ustawienie="szkola"></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="stopka">
+    <div class="wnetrze">
+      <div>
+        <h2>Śladami mazowieckich legend</h2>
+        <p>Projekt uczniowski zrealizowany w ramach Konkursu wiedzy o Mazowszu, rok szkolny 2026/2027.</p>
+      </div>
+      <div>
+        <h2>Strony</h2>
+        <p><a href="gra.html">Gra</a> · <a href="o-projekcie.html">O projekcie</a> · <a href="zrodla.html">Źródła i licencje</a> · <a href="plakat.html">Plakat</a></p>
+      </div>
+      <div>
+        <h2>Autorzy</h2>
+        <p>© <span class="rok"></span> Zespół projektowy, <span data-ustawienie="szkola"></span>. Zdjęcia i fonty innych autorów – zgodnie z licencjami wymienionymi na stronie <a href="zrodla.html">Źródła</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="js/dane.js"></script>
+  <script src="js/wspolne.js"></script>
+</body>
+</html>
