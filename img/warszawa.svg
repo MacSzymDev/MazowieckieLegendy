@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<title>Warszawa – Stare Miasto i Skarpa Wiślana (stylizowany plan, rysunek własny zespołu projektowego)</title>
+<defs>
+  <radialGradient id="perg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#f6ebcf"/><stop offset=".7" stop-color="#ead8ab"/><stop offset="1" stop-color="#c9a96e"/></radialGradient>
+  <filter id="szorstki"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+  <pattern id="woda" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0,8 q10,-6 20,0 t20,0" fill="none" stroke="#f6ebcf" stroke-width="1.4" opacity=".55"/></pattern>
+  <g id="dom"><path d="M-9,0 L-9,-12 L0,-21 L9,-12 L9,0 Z" fill="#e8cf9a" stroke="#3b2a1a" stroke-width="1.3"/><rect x="-3" y="-8" width="6" height="8" fill="#3b2a1a"/></g>
+  <g id="drzewo"><circle r="8" fill="#7d8a4f" stroke="#3b2a1a" stroke-width=".9"/></g>
+</defs>
+<rect width="1000" height="1000" fill="url(#perg)"/>
+<rect width="1000" height="1000" fill="#fff" filter="url(#szorstki)"/>
+<rect x="14" y="14" width="972" height="972" rx="6" fill="none" stroke="#3b2a1a" stroke-width="3"/>
+<rect x="24" y="24" width="952" height="952" rx="4" fill="none" stroke="#3b2a1a" stroke-width="1" stroke-dasharray="2 5"/>
+
+<!-- Wisła -->
+<path d="M790,26 C760,200 770,330 800,470 C830,610 860,760 880,974 L976,974 L976,26 Z" fill="#4f7da3" opacity=".85"/>
+<path d="M790,26 C760,200 770,330 800,470 C830,610 860,760 880,974 L976,974 L976,26 Z" fill="url(#woda)"/>
+<path d="M790,26 C760,200 770,330 800,470 C830,610 860,760 880,974" fill="none" stroke="#2f5878" stroke-width="2.5"/>
+<text x="900" y="520" transform="rotate(80 900 520)" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#f6ebcf" text-anchor="middle" letter-spacing="8">Wisła</text>
+
+<!-- Skarpa wiślana (kreskowanie) -->
+<path d="M640,40 C620,200 640,330 650,450 C660,580 690,740 720,960" fill="none" stroke="#7a5a2e" stroke-width="3"/>
+<g stroke="#7a5a2e" stroke-width="1.6" opacity=".8">
+  <path d="M638,70 l22,4 M634,110 l22,4 M630,150 l22,4 M630,190 l22,4 M633,230 l22,4 M638,270 l22,4 M642,310 l22,4 M646,350 l22,4 M648,390 l22,4 M650,430 l22,4 M653,470 l22,4 M657,510 l22,4 M661,550 l22,4 M666,590 l22,4 M672,630 l22,4 M678,670 l22,4 M684,710 l22,4 M690,750 l22,4 M696,790 l22,4 M702,830 l22,4 M708,870 l22,4 M713,910 l22,4"/>
+</g>
+<text x="705" y="440" transform="rotate(84 705 440)" font-family="Georgia,serif" font-style="italic" font-size="17" fill="#7a5a2e" text-anchor="middle">Skarpa Wiślana</text>
+
+<!-- Ulice -->
+<g fill="none" stroke="#b89766" stroke-width="12" stroke-linecap="round">
+  <path d="M520,360 C525,480 520,600 515,760 L510,960"/>
+  <path d="M515,700 C580,705 660,710 760,735 L835,745"/>
+  <path d="M120,400 L470,330"/>
+</g>
+<g fill="none" stroke="#3b2a1a" stroke-width="1" stroke-dasharray="1 4">
+  <path d="M520,360 C525,480 520,600 515,760 L510,960"/>
+  <path d="M515,700 C580,705 660,710 760,735 L835,745"/>
+</g>
+<text x="505" y="560" transform="rotate(-88 505 560)" font-family="Georgia,serif" font-size="16" fill="#3b2a1a" text-anchor="middle">Krakowskie Przedmieście</text>
+<text x="640" y="728" transform="rotate(5 640 728)" font-family="Georgia,serif" font-size="16" fill="#3b2a1a" text-anchor="middle">ul. Tamka</text>
+
+<!-- Mury Starego Miasta -->
+<path d="M330,130 C400,85 520,90 585,140 C640,185 640,280 590,330 C530,380 400,385 335,335 C280,290 270,175 330,130 Z" fill="#ecd9aa" stroke="#9b2f1f" stroke-width="9" stroke-linejoin="round"/>
+<path d="M330,130 C400,85 520,90 585,140 C640,185 640,280 590,330 C530,380 400,385 335,335 C280,290 270,175 330,130 Z" fill="none" stroke="#3b2a1a" stroke-width="2" stroke-dasharray="6 6"/>
+<g fill="#9b2f1f" stroke="#3b2a1a" stroke-width="1.5">
+  <rect x="320" y="118" width="20" height="20"/><rect x="455" y="88" width="20" height="20"/><rect x="575" y="128" width="20" height="20"/>
+  <rect x="615" y="230" width="20" height="20"/><rect x="580" y="318" width="20" height="20"/><rect x="325" y="325" width="20" height="20"/><rect x="280" y="225" width="20" height="20"/>
+</g>
+<!-- Barbakan -->
+<g transform="translate(395,92)"><circle r="26" fill="#9b2f1f" stroke="#3b2a1a" stroke-width="2"/><circle r="14" fill="#ecd9aa" stroke="#3b2a1a" stroke-width="1.5"/></g>
+<text x="395" y="60" font-family="Georgia,serif" font-size="15" fill="#3b2a1a" text-anchor="middle">Barbakan</text>
+
+<!-- Ulica Krzywe Koło (łuk wzdłuż murów) -->
+<path d="M450,140 C510,135 565,165 585,215" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round"/>
+<path d="M450,140 C510,135 565,165 585,215" fill="none" stroke="#3b2a1a" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text font-family="Georgia,serif" font-style="italic" font-size="15" fill="#3b2a1a"><textPath href="#kk" startOffset="8">Krzywe Koło</textPath></text>
+<path id="kk" d="M445,128 C505,122 562,150 586,200" fill="none"/>
+
+<!-- Rynek i kamienice -->
+<rect x="410" y="200" width="90" height="70" fill="#f6ebcf" stroke="#3b2a1a" stroke-width="1.5"/>
+<text x="455" y="240" font-family="Georgia,serif" font-size="13" fill="#3b2a1a" text-anchor="middle">Rynek</text>
+<use href="#dom" x="380" y="200"/><use href="#dom" x="380" y="235"/><use href="#dom" x="380" y="270"/>
+<use href="#dom" x="530" y="200"/><use href="#dom" x="530" y="240"/><use href="#dom" x="440" y="190"/>
+<use href="#dom" x="470" y="300"/><use href="#dom" x="430" y="310"/><use href="#dom" x="350" y="170"/>
+
+<!-- Zamek Królewski i kolumna -->
+<g transform="translate(560,385)">
+  <rect x="-60" y="-28" width="120" height="44" fill="#e3b98a" stroke="#3b2a1a" stroke-width="2"/>
+  <rect x="-10" y="-62" width="20" height="38" fill="#e3b98a" stroke="#3b2a1a" stroke-width="2"/>
+  <path d="M-14,-62 L0,-80 L14,-62 Z" fill="#6f7d45" stroke="#3b2a1a" stroke-width="1.5"/>
+</g>
+<text x="560" y="428" font-family="Georgia,serif" font-size="15" fill="#3b2a1a" text-anchor="middle">Zamek Królewski</text>
+<g transform="translate(490,405)"><rect x="-2" y="-42" width="4" height="42" fill="#3b2a1a"/><circle cy="-46" r="4" fill="#c9a227" stroke="#3b2a1a"/></g>
+
+<!-- Zamek Ostrogskich na bastionie -->
+<g transform="translate(650,690)">
+  <path d="M-55,22 L55,22 L45,-6 L-45,-6 Z" fill="#a3825a" stroke="#3b2a1a" stroke-width="2"/>
+  <path d="M-40,10 a8,8 0 0 1 16,0 M-12,10 a8,8 0 0 1 16,0 M16,10 a8,8 0 0 1 16,0" fill="none" stroke="#3b2a1a" stroke-width="1.5"/>
+  <rect x="-34" y="-40" width="68" height="34" fill="#efd7a8" stroke="#3b2a1a" stroke-width="2"/>
+  <path d="M-38,-40 L0,-60 L38,-40 Z" fill="#9b2f1f" stroke="#3b2a1a" stroke-width="1.5"/>
+</g>
+<text x="650" y="738" font-family="Georgia,serif" font-size="15" fill="#3b2a1a" text-anchor="middle">Zamek Ostrogskich</text>
+
+<!-- Drzewa -->
+<use href="#drzewo" x="200" y="520"/><use href="#drzewo" x="230" y="545"/><use href="#drzewo" x="185" y="560"/>
+<use href="#drzewo" x="300" y="760"/><use href="#drzewo" x="330" y="790"/><use href="#drzewo" x="290" y="810"/>
+<use href="#drzewo" x="740" y="560"/><use href="#drzewo" x="755" y="600"/>
+<use href="#dom" x="250" y="660"/><use href="#dom" x="390" y="600"/><use href="#dom" x="420" y="860"/><use href="#dom" x="600" y="880"/><use href="#dom" x="380" y="480"/>
+
+<!-- Kartusz -->
+<g transform="translate(60,860)">
+  <path d="M0,10 Q0,0 10,0 L300,0 Q310,0 310,10 L310,78 Q310,88 300,88 L10,88 Q0,88 0,78 Z" fill="#f6ebcf" stroke="#3b2a1a" stroke-width="2"/>
+  <path d="M8,16 L302,16 M8,72 L302,72" stroke="#9b2f1f" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="155" y="48" font-family="Georgia,serif" font-weight="bold" font-size="26" fill="#3b2a1a" text-anchor="middle" letter-spacing="3">WARSZAWA</text>
+  <text x="155" y="66" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#9b2f1f" text-anchor="middle">podziemia legend</text>
+</g>
+<!-- strzałka N -->
+<g transform="translate(450,900)"><path d="M0,-40 L12,10 L0,2 L-12,10 Z" fill="#3b2a1a"/><text y="34" font-family="Georgia,serif" font-weight="bold" font-size="20" fill="#3b2a1a" text-anchor="middle">N</text></g>
+</svg>
